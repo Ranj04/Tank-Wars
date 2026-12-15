@@ -21,7 +21,7 @@ public class Bullet {
         this.angle = angle;
 
         try {
-            image = ImageIO.read(new File("res/shell.gif"));
+            image = ImageIO.read(new File("res/Shell.gif"));
         } catch (IOException e) {
             System.out.println("Error loading bullet image");
         }
