@@ -18,3 +18,7 @@ local.properties
 .vscode
 target
 build
+
+# Build output
+*.class
+temp_build/
