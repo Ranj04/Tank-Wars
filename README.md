@@ -62,10 +62,11 @@ The repo doesn't ship a prebuilt jar. With JDK 21 on your `PATH`, build one from
 ```sh
 ./build.sh
 ```
-This compiles `src/` into `out/` and packages the classes and the `res/` assets into `jar/TankWars.jar`. Run it from any folder:
+This compiles `src/` into `out/` and packages the classes and the `res/` assets into `jar/TankWars.jar`. Run it from the repo root:
 ```sh
 java -jar jar/TankWars.jar
 ```
+The jar carries its own assets, so it also runs after you copy it somewhere else (`java -jar /path/to/TankWars.jar`).
 
 ## Additional Notes
 - All assets (sprites and sound files) are stored in the `res` folder.
