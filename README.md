@@ -27,7 +27,7 @@ Tank Wars is a two-player competitive game developed in Java. The game features 
 - Bullet collisions with tanks and walls
 - Three or more animations (start screen, power-up, explosion)
 - Three or more sounds (background music, power-up pickup, tank explosion)
-- Game exported as a `.jar` file and placed in the `jar` directory
+- Game can be exported as a `.jar` file into the `jar` directory with `./build.sh`
 - Populated `README.md` with all required information
 
 ## Controls
@@ -56,10 +56,16 @@ Tank Wars is a two-player competitive game developed in Java. The game features 
 2. Open the project folder in IntelliJ IDEA.
 3. Make sure the JDK is set to 21.0.5 under Project Structure → Project.
 4. Run `TankGame.java` as the main class.
-5. Alternatively, run the prebuilt `.jar` file located in the `/jar/` folder using:  
-   ```sh
-   java -jar jar/tankgame-Ranj04.jar
-   ```
+
+## How to Build and Run from the Command Line
+The repo doesn't ship a prebuilt jar. With JDK 21 on your `PATH`, build one from the repo root:
+```sh
+./build.sh
+```
+This compiles `src/` into `out/` and packages the classes and the `res/` assets into `jar/TankWars.jar`. Run it from any folder:
+```sh
+java -jar jar/TankWars.jar
+```
 
 ## Additional Notes
 - All assets (sprites and sound files) are stored in the `res` folder.
