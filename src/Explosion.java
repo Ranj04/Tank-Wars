@@ -1,7 +1,5 @@
-import javax.imageio.ImageIO;
 import java.awt.*;
 import java.awt.image.BufferedImage;
-import java.io.File;
 import java.io.IOException;
 
 public class Explosion {
@@ -24,7 +22,7 @@ public class Explosion {
         frames = new BufferedImage[7];
         for (int i = 1; i < 6; i++) {
             try {
-                frames[i] = ImageIO.read(new File("res/explosion_lg_000" + (i + 1) + ".png"));
+                frames[i] = Assets.image("explosion_lg_000" + (i + 1) + ".png");
             } catch (IOException e) {
                 System.err.println("Failed to load explosion frame " + i);
             }

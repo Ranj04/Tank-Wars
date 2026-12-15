@@ -1,7 +1,5 @@
-import javax.imageio.ImageIO;
 import java.awt.*;
 import java.awt.image.BufferedImage;
-import java.io.File;
 import java.io.IOException;
 
 public abstract class PowerUp {
@@ -17,7 +15,7 @@ public abstract class PowerUp {
         this.y = y;
         this.spawnTime = System.currentTimeMillis();
         try {
-            this.image = ImageIO.read(new File(imagePath));
+            this.image = Assets.image(imagePath);
         } catch (IOException e) {
             System.err.println("Failed to load power-up image: " + imagePath);
         }

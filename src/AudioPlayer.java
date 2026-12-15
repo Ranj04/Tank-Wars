@@ -1,5 +1,4 @@
 import javax.sound.sampled.*;
-import java.io.File;
 import java.io.IOException;
 
 public class AudioPlayer {
@@ -8,7 +7,7 @@ public class AudioPlayer {
 
     public AudioPlayer(String filepath) {
         try {
-            AudioInputStream audioIn = AudioSystem.getAudioInputStream(new File(filepath));
+            AudioInputStream audioIn = Assets.audio(filepath);
             clip = AudioSystem.getClip();
             clip.open(audioIn);
 

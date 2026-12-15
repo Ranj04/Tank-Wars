@@ -1,9 +1,7 @@
 import javax.swing.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
-import java.io.File;
 import java.io.IOException;
-import javax.imageio.ImageIO;
 
 public class Wall {
     private int x, y;
@@ -13,8 +11,8 @@ public class Wall {
 
     static {
         try {
-            breakableWallImg = ImageIO.read(new File("res/wall1.png"));
-            unbreakableWallImg = ImageIO.read(new File("res/wall2.png"));
+            breakableWallImg = Assets.image("wall1.png");
+            unbreakableWallImg = Assets.image("wall2.png");
         } catch (IOException e) {
             System.err.println("Error loading wall images: " + e.getMessage());
             breakableWallImg = null;

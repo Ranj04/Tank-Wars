@@ -1,8 +1,6 @@
 import java.awt.*;
 import java.awt.geom.AffineTransform;
 import java.awt.image.BufferedImage;
-import javax.imageio.ImageIO;
-import java.io.File;
 import java.io.IOException;
 import java.awt.Rectangle;
 
@@ -21,7 +19,7 @@ public class Bullet {
         this.angle = angle;
 
         try {
-            image = ImageIO.read(new File("res/Shell.gif"));
+            image = Assets.image("Shell.gif");
         } catch (IOException e) {
             System.out.println("Error loading bullet image");
         }

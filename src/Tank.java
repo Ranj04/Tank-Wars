@@ -1,8 +1,6 @@
 import java.awt.*;
 import java.awt.geom.AffineTransform;
 import java.awt.image.BufferedImage;
-import javax.imageio.ImageIO;
-import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
@@ -33,7 +31,7 @@ public class Tank {
         this.imagePath = imagePath;
 
         try {
-            image = ImageIO.read(new File("res/" + imagePath));
+            image = Assets.image(imagePath);
         } catch (IOException e) {
             System.out.println("Error loading tank image: " + imagePath);
         }
@@ -195,7 +193,7 @@ public class Tank {
         this.bullets.clear();
 
         try {
-            image = ImageIO.read(new File("res/" + imagePath)); // reload from saved path
+            image = Assets.image(imagePath); // reload from saved path
         } catch (IOException e) {
             System.out.println("Error reloading tank image: " + imagePath);
         }

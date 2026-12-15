@@ -6,7 +6,6 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
 import java.awt.image.BufferedImage;
-import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
@@ -45,28 +44,23 @@ public class GamePanel extends JPanel implements ActionListener, KeyListener {
         setPreferredSize(new Dimension(1600, 900));
         setBackground(Color.BLACK);
 
-        startGif = Toolkit.getDefaultToolkit().createImage("res/tankgif.gif");
-        // Use ImageIcon to ensure the image is fully loaded
-        // Load Title.bmp directly from the file system
-        String titlePath = "res/Title.bmp";
-        File titleFile = new File(titlePath);
-        if (titleFile.exists()) {
-            try {
-                // Try ImageIO.read first (more reliable for BMP files)
-                titleImage = ImageIO.read(titleFile);
-                System.out.println("Loaded Title.bmp using ImageIO - Width: " + titleImage.getWidth(null) + ", Height: " + titleImage.getHeight(null));
-            } catch (IOException e) {
-                // Fallback to ImageIcon
-                titleImage = new ImageIcon(titlePath).getImage();
-                System.out.println("Loaded Title.bmp using ImageIcon - Width: " + titleImage.getWidth(null) + ", Height: " + titleImage.getHeight(null));
-            }
+        // Toolkit keeps the GIF animated (ImageIO would only read the first frame)
+        java.net.URL startGifUrl = Assets.url("tankgif.gif");
+        if (startGifUrl != null) {
+            startGif = Toolkit.getDefaultToolkit().createImage(startGifUrl);
         } else {
-            titleImage = null;
-            System.err.println("Could not find Title.bmp at: " + titleFile.getAbsolutePath());
+            System.err.println("Could not find res/tankgif.gif");
         }
 
         try {
-            AudioInputStream audioIn = AudioSystem.getAudioInputStream(new File("res/engine.wav"));
+            titleImage = Assets.image("Title.bmp");
+        } catch (IOException e) {
+            titleImage = null;
+            System.err.println("Could not load Title.bmp: " + e.getMessage());
+        }
+
+        try {
+            AudioInputStream audioIn = Assets.audio("engine.wav");
             startSound = AudioSystem.getClip();
             startSound.open(audioIn);
         } catch (Exception e) {
@@ -220,7 +214,7 @@ public class GamePanel extends JPanel implements ActionListener, KeyListener {
         volumePanel.setVisible(false);
 
 
-        backgroundMusic = new AudioPlayer("res/background_music.wav");
+        backgroundMusic = new AudioPlayer("background_music.wav");
 
 
     }
@@ -231,7 +225,7 @@ public class GamePanel extends JPanel implements ActionListener, KeyListener {
     private void playEngineSound() {
         try {
             if (engineClip == null || !engineClip.isActive()) {
-                AudioInputStream audioIn = AudioSystem.getAudioInputStream(new File("res/engine.wav"));
+                AudioInputStream audioIn = Assets.audio("engine.wav");
                 engineClip = AudioSystem.getClip();
                 engineClip.open(audioIn);
                 engineClip.start();
@@ -430,7 +424,7 @@ public class GamePanel extends JPanel implements ActionListener, KeyListener {
 
     private void playPickupSound() {
         try {
-            AudioInputStream audioIn = AudioSystem.getAudioInputStream(new File("res/pickup.wav"));
+            AudioInputStream audioIn = Assets.audio("pickup.wav");
             Clip pickupClip = AudioSystem.getClip();
             pickupClip.open(audioIn);
             pickupClip.start();
@@ -441,7 +435,7 @@ public class GamePanel extends JPanel implements ActionListener, KeyListener {
 
     private void playExplosionSound() {
         try {
-            AudioInputStream audioIn = AudioSystem.getAudioInputStream(new File("res/Explosion_large.wav"));
+            AudioInputStream audioIn = Assets.audio("Explosion_large.wav");
             Clip explosionClip = AudioSystem.getClip();
             explosionClip.open(audioIn);
             explosionClip.start();

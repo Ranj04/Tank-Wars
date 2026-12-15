@@ -1,9 +1,7 @@
 import java.awt.*;
 import javax.swing.Timer;
 import java.awt.image.BufferedImage;
-import java.io.File;
 import java.io.IOException;
-import javax.imageio.ImageIO;
 
 public class SpeedBoost extends PowerUp {
     private int x, y;
@@ -13,12 +11,12 @@ public class SpeedBoost extends PowerUp {
     private boolean used = false;
 
     public SpeedBoost(int x, int y) {
-        super(x, y, "res/SpeedStar.png"); // Use your new gif path
+        super(x, y, "SpeedStar.png"); // Use your new gif path
         this.x = x;
         this.y = y;
 
         try {
-            image = ImageIO.read(new File("res/SpeedStar.png")); // Use your new gif
+            image = Assets.image("SpeedStar.png"); // Use your new gif
         } catch (IOException e) {
             System.err.println("Failed to load speed boost image");
         }

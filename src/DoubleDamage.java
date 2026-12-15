@@ -1,9 +1,7 @@
 import java.awt.*;
 import javax.swing.Timer;
 import java.awt.image.BufferedImage;
-import java.io.File;
 import java.io.IOException;
-import javax.imageio.ImageIO;
 
 public class DoubleDamage extends PowerUp {
     private int x, y;
@@ -13,12 +11,12 @@ public class DoubleDamage extends PowerUp {
     private final int DURATION = 5000; // 5 seconds
 
     public DoubleDamage(int x, int y) {
-        super(x, y, "res/Rocket.gif");
+        super(x, y, "Rocket.gif");
         this.x = x;
         this.y = y;
 
         try {
-            image = ImageIO.read(new File("res/Rocket.gif"));
+            image = Assets.image("Rocket.gif");
         } catch (IOException e) {
             System.err.println("Failed to load double damage image");
         }

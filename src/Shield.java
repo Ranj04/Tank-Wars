@@ -1,9 +1,7 @@
 import java.awt.*;
 import javax.swing.Timer;
 import java.awt.image.BufferedImage;
-import java.io.File;
 import java.io.IOException;
-import javax.imageio.ImageIO;
 
 public class Shield extends PowerUp {
     private int x, y;
@@ -14,13 +12,13 @@ public class Shield extends PowerUp {
     private int allowedPlayer; // 1 for red tank, 2 for blue tank
 
     public Shield(int x, int y, int allowedPlayer) {
-        super(x, y, allowedPlayer == 1 ? "res/Shield1.gif" : "res/Shield2.gif");
+        super(x, y, allowedPlayer == 1 ? "Shield1.gif" : "Shield2.gif");
         this.x = x;
         this.y = y;
         this.allowedPlayer = allowedPlayer;
 
         try {
-            image = ImageIO.read(new File(allowedPlayer == 1 ? "res/Shield1.gif" : "res/Shield2.gif"));
+            image = Assets.image(allowedPlayer == 1 ? "Shield1.gif" : "Shield2.gif");
         } catch (IOException e) {
             System.err.println("Failed to load shield image");
         }
